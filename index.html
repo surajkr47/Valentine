@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day | Suraj Kumar</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Bangers&family=Dancing+Script:wght@700&family=Lobster&family=Monoton&family=Permanent+Marker&family=Righteous&family=Satisfy&family=Special+Elite&family=Fredoka+One&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --hot-pink: #ff0055;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.08);
+            --success: #00ff88;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #0a0103;
+            color: white;
+            overflow: hidden;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Floating Hearts Layer */
+        canvas { position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none; }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 0, 85, 0.4);
+            padding: 35px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            display: none;
+            box-shadow: 0 0 60px rgba(255, 0, 85, 0.2);
+            box-sizing: border-box;
+        }
+
+        .card.active { display: block; }
+
+        /* Scramble Animation Container */
+        .scramble-text { display: inline-block; min-height: 1.2em; font-size: 2.2rem; margin: 0 0 15px 0; }
+
+        p { font-size: 1.1rem; line-height: 1.6; color: #eee; margin-bottom: 25px; }
+
+        /* Specific Fonts for each Page ID */
+        #p1 { font-family: 'Bangers', cursive; }
+        #p1 h1 { color: var(--gold); }
+
+        #p2 { font-family: 'Dancing Script', cursive; }
+        #p2 h1 { color: #ff85a1; }
+
+        #p3 { font-family: 'Permanent Marker', cursive; }
+        #p3 h1 { color: #00f2ff; }
+
+        #p4 { font-family: 'Monoton', cursive; }
+        #p4 h1 { color: var(--hot-pink); font-size: 2.8rem; }
+
+        #p5 { font-family: 'Lobster', cursive; }
+
+        #p6 { font-family: 'Special Elite', cursive; }
+
+        #p7 { font-family: 'Righteous', cursive; }
+        #p7 h1 { color: var(--gold); }
+
+        #p8 { font-family: 'Satisfy', cursive; }
+
+        #p9 { font-family: 'Fredoka One', cursive; }
+
+        #p10 { font-family: 'Pacifico', cursive; }
+        #p10 h1 { color: var(--hot-pink); }
+
+        /* Buttons */
+        .btn-next {
+            background: var(--hot-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 100px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-next:hover { transform: scale(1.05); background: white; color: var(--hot-pink); }
+
+        /* Info & QR Sections */
+        .info-box {
+            margin-top: 20px;
+            text-align: left;
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 20px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .info-item { margin: 8px 0; font-family: 'Poppins', sans-serif; font-size: 0.9rem; }
+        .info-item span { color: var(--gold); font-weight: bold; }
+
+        .qr-container {
+            background: white;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .heart-float { font-size: 5rem; display: block; animation: heartBeat 1.2s infinite; }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            .scramble-text { font-size: 1.8rem; }
+            p { font-size: 0.95rem; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="container">
+        <div class="card active" id="p1">
+            <h1 class="scramble-text">STOP RIGHT THERE!</h1>
+            <p>Did you know it's illegal to be this single and this awesome at the same time? I'm calling the Fun Police. 👮‍♂️</p>
+            <button class="btn-next" onclick="nextPage(2)">Next Joke</button>
+        </div>
+
+        <div class="card" id="p2">
+            <h1 class="scramble-text">Elegant Warning</h1>
+            <p>My Valentine's date is a 10... on a scale of 1 to 100. Actually, it's just a pizza. 🍕</p>
+            <button class="btn-next" onclick="nextPage(3)">Continue</button>
+        </div>
+
+        <div class="card" id="p3">
+            <h1 class="scramble-text">SKILLS CHECK</h1>
+            <p>I’m great at multitasking. I can waste time, be single, and build websites all at once. 😎</p>
+            <button class="btn-next" onclick="nextPage(4)">Keep Going</button>
+        </div>
+
+        <div class="card" id="p4">
+            <h1 class="scramble-text">VIBE</h1>
+            <p>Are you Google? Because you have everything I’m searching for. 😉</p>
+            <button class="btn-next" onclick="nextPage(5)">Next Slide</button>
+        </div>
+
+        <div class="card" id="p5">
+            <h1 class="scramble-text">Dear Girls...</h1>
+            <p>If you were a triangle, you'd be acute one. 📐 Math puns are my specialty.</p>
+            <button class="btn-next" onclick="nextPage(6)">Slide 6</button>
+        </div>
+
+        <div class="card" id="p6">
+            <h1 class="scramble-text">CONFIDENTIAL</h1>
+            <p>I was going to send you something sweet, but I ate it. Happy Valentine's! 🍫</p>
+            <button class="btn-next" onclick="nextPage(7)">Unlock Next</button>
+        </div>
+
+        <div class="card" id="p7">
+            <h1 class="scramble-text">FUTURE READY</h1>
+            <p>Roses are red, violets are blue, I'm single as hell, and how about you? 🎤</p>
+            <button class="btn-next" onclick="nextPage(8)">Hit It</button>
+        </div>
+
+        <div class="card" id="p8">
+            <h1 class="scramble-text">Sweet & Simple</h1>
+            <p>Remember: your phone battery at 100% is the only commitment you need today. 🔋</p>
+            <button class="btn-next" onclick="nextPage(9)">Almost There</button>
+        </div>
+
+        <div class="card" id="p9">
+            <h1 class="scramble-text">SMILE!</h1>
+            <p>My love life is like a Ferrari... I don't have a Ferrari. 🏎️💨</p>
+            <button class="btn-next" onclick="nextPage(10)">THE FINAL GIFT</button>
+        </div>
+
+        <div class="card" id="p10">
+            <span class="heart-float">❤️</span>
+            <h1 class="scramble-text">Let's Connect!</h1>
+            <p>Happy Valentine's Day! If you liked the vibe, let's talk. ✨</p>
+            
+            <div class="info-box">
+                <div class="info-item">👤 Name: <span>Suraj Kumar</span></div>
+                <div class="info-item">💚 WhatsApp: <span>7644076035</span></div>
+                <div class="info-item">👻 Snapchat: <span>surajkumar13oct</span></div>
+                <div class="info-item">✈️ Telegram : <span>@suraj_13_oct</span></div>
+            </div>
+
+            <div class="info-box" style="border-left: 4px solid var(--success);">
+                <h3 style="color: var(--success); margin: 0; font-family: 'Poppins'; font-size: 1rem;">🎁 Spread the Love</h3>
+                <p style="font-size: 0.75rem; margin: 5px 0;">Help me provide for the needy this year.</p>
+                <div class="qr-container">
+                    <img src="UPI.jpeg" alt="UPI QR" style="width: 100px; height: 100px; border-radius: 5px;">
+                </div>
+            </div>
+
+            <button class="btn-next" onclick="location.reload()">Start Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Scramble Animation
+        function scrambleText(element) {
+            const originalText = element.innerText;
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*?";
+            let iteration = 0;
+            const interval = setInterval(() => {
+                element.innerText = originalText.split("").map((letter, index) => {
+                    if(index < iteration) return originalText[index];
+                    return chars[Math.floor(Math.random() * chars.length)];
+                }).join("");
+                if(iteration >= originalText.length) clearInterval(interval);
+                iteration += 1 / 3;
+            }, 30);
+        }
+
+        // Navigation
+        function nextPage(num) {
+            const currentCard = document.querySelector('.card.active');
+            const nextCard = document.getElementById('p' + num);
+            
+            gsap.to(currentCard, { opacity: 0, y: -20, duration: 0.4, onComplete: () => {
+                currentCard.classList.remove('active');
+                nextCard.classList.add('active');
+                gsap.fromTo(nextCard, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+                scrambleText(nextCard.querySelector('.scramble-text'));
+            }});
+        }
+
+        // Heart Particles
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            hearts = [];
+            for(let i=0; i<35; i++) {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 20 + 10,
+                    speed: Math.random() * 1.5 + 0.5,
+                    o: Math.random() * 0.7
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            hearts.forEach(h => {
+                ctx.globalAlpha = h.o;
+                ctx.font = h.size + "px Arial";
+                ctx.fillText("❤️", h.x, h.y);
+                h.y -= h.speed;
+                if(h.y < -30) h.y = canvas.height + 30;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', init);
+        init(); draw();
+        scrambleText(document.querySelector('.active .scramble-text'));
+    </script>
+</body>
+</html>
